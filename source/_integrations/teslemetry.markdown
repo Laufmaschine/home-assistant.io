@@ -454,11 +454,13 @@ Timeouts can occur due to connection issues between Home Assistant, Teslemetry, 
 
 ### Streaming allowance exceeded
 
-Each Teslemetry plan includes a streaming allowance for each vehicle. If the streaming configuration Home Assistant requests for a vehicle is over that allowance, Teslemetry refuses it, and Home Assistant raises a repair issue that names the vehicle. The streaming values in the refused configuration do not update. To fix it, do at least one of the following, then reload the integration:
+Each Teslemetry plan includes a streaming allowance for each vehicle. If the streaming configuration that Home Assistant requests for a vehicle is over that allowance, Teslemetry refuses it. Home Assistant then raises a [repair issue](/integrations/repairs/) that names the vehicle. You can find it under {% my repairs title="**Settings** > **System** > **Repairs**" %}. The streaming values in the refused configuration do not update. To fix it, do at least one of the following, then reload the integration:
 
-- Disable the entities of that vehicle you do not need, so that Home Assistant stops requesting their fields.
-- On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. Home Assistant requests a removed field again while its entity is enabled.
+- Disable the entities you do not need for that vehicle, so that Home Assistant stops requesting their fields.
+- On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. To open the page directly, select **Learn more** on the repair issue. Home Assistant requests a removed field again while its entity is enabled.
 - Move the vehicle to a higher Teslemetry plan.
+
+If the configuration is still over the allowance after you reload the integration, the repair issue appears again.
 
 ## Examples
 
